@@ -50,10 +50,31 @@ the carbon is entirely `NA`. Matching carbon to bulk density on treatment, repli
 year and depth succeeds for 50 of 2,180 rows, 2.3%.
 
 The plot identifiers do exist upstream. The Century Experiment release, Wolf et al.
-2018 (`10.1002/ecy.2105`), carries a `plot` column with 177 distinct plots, and the
-Raffeld deposit carries the same. The resolution was lost when this workbook was
-transcribed, not in ingest. See `data_raw/raffeld_2024/` for stocks computed at plot
-level from that deposit.
+2018 (`10.1002/ecy.2105`), carries a `plot` column, with 177 distinct plot labels in
+the bulk density file and 189 in the total C and N file (a plot and its east and west
+halves are separate labels), and the Raffeld deposit carries the same. The resolution
+was lost when this workbook was transcribed, not in ingest. For the 96 bulk density
+rows of the 2012-10-08 native grass sampling even the east or west half was lost:
+their source plot ids carry surrounding spaces (`' 7-1W '`), and they were curated
+with `replicate_id` `NA`. See `data_raw/raffeld_2024/` for stocks computed at plot level
+from that deposit.
+
+⚠️ **Rows repeat because plots collapse.** In `observations`, 1,188 rows repeat an
+earlier row in every column: bulk density 536, total N 343, total C 103, NO₃-N 52,
+tomato yields 135, NH₄-N 13, wheat 4 and soil organic matter 2. Matched back to the
+Wolf et al. (2018) files, every copy matches a source line of its own: 763 come from
+another plot, 183 from another line of the same plot, and 242 from lines the source
+files themselves repeat (bulk density 124, tomato 118). In `managements`, 2,195 rows
+repeat an earlier row apart from `event_id`: planting 760, harvest 629, fertilization
+590 and compost 216. The operations files list each event by plot, and dropping the
+plot accounts for 2,190 of these; the other 5 are harvest rows that also differ in the
+source's tractor column, which was not carried over either. 123 of the compost copies
+are lines `operations_compost.csv` itself repeats, and in 2005 plots 2-3, 6-4 and 6-8
+are listed with compost on both 20 April and 20 May, which an exact match cannot see.
+So a row count is not a sample size, and management rates must not be summed per
+treatment: three identical fertilization rows are three plots, not three applications.
+Nothing is deduplicated, because most copies are real records; restoring plot ids is
+tracked in `ccmmf/organization#274`, and `scripts/validate.R` warns on both tables.
 
 ---
 
@@ -66,7 +87,9 @@ level from that deposit.
 - **Design:** the Century Experiment — a long-term replicated comparison of
   **14 cropping systems** (13 of which carry observations) spanning conventional, organic, legume-cover, and
   alfalfa-phase corn-tomato rotations; irrigated and rainfed wheat systems
-  (control, fallow, legume); a conventional-to-organic `transitional`
+  (wheat-fallow without N fertilizer, `*_wheat_control`; wheat-fallow with
+  synthetic N, `*_wheat_fallow`; wheat alternating with a winter legume
+  cover crop, `*_wheat_legume`); a conventional-to-organic `transitional`
   treatment (3 plots converted 1999); and an unmanaged `native_grass`
   reference (planted 2012). Plot is the replicate unit.
 - **Contrasts:** 15 rows in `treatment_pairs` register the comparisons
@@ -161,6 +184,27 @@ the dates the source reports. **Point dates are never invented.**
   did not resolve. The **prefix was stripped from `treatments` and
   `treatment_pairs`** to match the referencing tables and the repo
   convention (Salinas/Modesto also use bare treatment keys).
+- **Wheat treatment names.** These four treatments all alternate wheat with fallow. Within each water regime, one treatment receives synthetic nitrogen fertilizer and one receives none. Our treatment IDs follow `plot-system.csv` in the Russell Ranch Century Experiment dataset. The Raffeld dataset retains the Century codes and also provides the display labels below. [Century Experiment dataset](https://doi.org/10.1002/ecy.2105) · [Tautges et al. (2019)](https://doi.org/10.1111/gcb.14762)
+
+  | Water regime | N fertilizer | Our treatment ID | Century code | Tautges et al. (2019) | Raffeld label |
+  |---|---|---|---|---|---|
+  | Irrigated | None | `irr_wheat_control` | IWC | IWF | IW |
+  | Irrigated | Synthetic N | `irr_wheat_fallow` | IWF | IWF+N | IW + N |
+  | Rainfed | None | `rf_wheat_control` | RWC | RWF | RW |
+  | Rainfed | Synthetic N | `rf_wheat_fallow` | RWF | RWF+N | RW + N |
+
+  The source matters when interpreting `IWF` or `RWF`. Both codes identify **fertilized** wheat in the Century dataset and **unfertilized** wheat in Tautges et al., who mark fertilized treatments with `+N`.
+
+- **Wheat nitrogen applications.** Tautges et al. describe a starter fertilizer application followed by urea for each fertilized wheat crop. The field-log totals sum the applications recorded in `managements` for each complete wheat season. The irrigated totals closely match Table 1. The rainfed totals are lower than the published rate.
+
+  | Fertilized treatment | Annual rate in Tautges Table 1 (kg N/ha) | Logged total per complete wheat season (kg N/ha) |
+  |---|---:|---:|
+  | Irrigated | 168 | 168.17–169.80 |
+  | Rainfed | 146 | 111.68–113.33 |
+
+  Table 1 also lists 168 kg N/ha for the unfertilized irrigated treatment (`IWF` in the paper), alongside a fertilizer source of “None.” We classify this treatment as unfertilized because the Methods and field log agree that it received no N fertilizer.
+
+- **Wheat treatment comparisons.** In `treatment_pairs`, `russell-6` and `russell-9` each compare fertilized and unfertilized wheat within the same water regime. Both rows use `synthetic_N` for the contrast and leave `healthy_soils_practice` blank because its existing categories do not describe this comparison. [ccmmf/organization#299](https://github.com/ccmmf/organization/issues/299)
 - **Method names normalised to snake_case.** `observations.method` mixed
   snake_case (`soil_core`) with prose (`Walkley-Black`, `Loss upon
   ignition`, `Keeney and Nelson`, `Doane and Miranda`). The prose forms

@@ -3,7 +3,13 @@
 **Dataset id:** `white_salinas_2020`
 **Entered by:** Aritra Dey
 **Entry date:** 2026-04-10
-**Updated:** 2026-10-03 — SOC stocks corrected for White et al. (2024); see
+**Updated:** 2026-11-03 — management calendar rebuilt, fertilizer N and
+irrigation added; see [Dates](#dates) and
+[ccmmf/organization#297](https://github.com/ccmmf/organization/issues/297).
+2026-11-03 — total N and nitrate-N rows given units and level, harvest
+index added to the harvest rows
+([ccmmf/organization#299](https://github.com/ccmmf/organization/issues/299)).
+2026-10-03 — SOC stocks corrected for White et al. (2024); see
 [2024 correction to SOC stocks](#2024-correction-to-soc-stocks) and
 [#6](https://github.com/ccmmf/cal-val-data/issues/6).
 
@@ -18,7 +24,8 @@ decisions made while curating them.
 
 Replicate-level values are pulled from the public archive; the two
 companion papers supply experimental design, methods, and cross-checks.
-Full citation metadata is in `citations`.
+Cover crop biomass comes as treatment means read from Brennan and Boyd
+(2012) Fig. 5. Full citation metadata is in `citations`.
 
 - **White et al. (2020a)** — *Data in Brief* 33, 106481. Supplemental
   tables (Tables 1–4) are the block-level source. Every SOC
@@ -41,6 +48,22 @@ Full citation metadata is in `citations`.
   under the *Data in Brief* DOI. It is not a separate block-level archive
   and has not been updated for the 2024 correction. (An earlier
   `10.15482/USDA.ADC/1503927` identifier did not resolve.)
+- **Brennan and Boyd (2012)** — *Agronomy Journal* 104:684–698. Winter
+  cover crop shoot dry matter for the six annually cover-cropped systems,
+  Years 1–8. Yearly values appear only in Fig. 5; they were read from the
+  figure (see Cover crop biomass below). Table 2 gives the sampling dates
+  and the cover crop management dates `managements` uses (see Dates); its
+  methods give the crop sequence, the fertilizer N rates and the irrigation
+  methods, and Fig. 2 the cover crop establishment irrigation.
+  <https://doi.org/10.2134/agronj2011.0330>
+- **Brennan and Smith (2017)** — *Agronomy Journal* 109:2199–2213.
+  Legume–rye cover crop in `socs_sys1`, `socs_sys2` and `socs_sys4`,
+  Years 4 and 8. Source of those cover crops' planting dates, the last
+  biomass samplings that open their spading windows, their 19 mm
+  establishment irrigation, the start of the 2010 broccoli harvest, and a
+  cross-check of the compost rate (7.6 Mg ha⁻¹ oven dry before each
+  vegetable crop; 15.2 Mg ha⁻¹ a year in Table 1).
+  <https://doi.org/10.2134/agronj2016.06.0354>
 
 **License / attribution:** CC-BY (upstream). Attribute White, Brennan,
 Cavigelli and the USDA-ARS archive.
@@ -65,25 +88,27 @@ substitute for it.
   cover crop seeding rates. The workbook keeps all 8. PLOS ONE Systems 1–5
   are `socs_sys1`, `socs_sys2`, `socs_sys4`, `socs_sys5` and `socs_sys7`
   (*Data in Brief* Supplementary Table 1 carries both labels).
-- **Crops:** organic vegetable rotation — romaine lettuce and broccoli —
-  with winter cover crops and urban yard-waste compost.
+- **Crops:** organic vegetable rotation — romaine lettuce each year, then
+  baby leaf spinach (Year 1) or broccoli (Years 2–7), lettuce only in
+  Year 8 — with winter cover crops and urban yard-waste compost.
 
 ---
 
 ## Variables Measured
 
 Ingested to the `observations` tab in reported units (`n = 1` for
-block-level rows; `observation_level = replicate` except on the total N
-and nitrate-N rows, see below):
+block-level rows; `observation_level = replicate` except on the cover crop
+biomass rows, see below):
 
 | Variable | Units | Years | Notes |
 |---|---|---|---|
 | SOC stock | Mg C ha⁻¹ | 0–8 | 0–30 cm; corrected for White et al. (2024) |
 | SOC concentration | mg C kg⁻¹ | 0–8 | |
-| Total N concentration | mg kg⁻¹ | 3–8 | Year 3 `socs_sys5` and `socs_sys7` only; N stocks not ingested |
+| Total N concentration | mg N kg⁻¹ | 3–8 | Year 3 `socs_sys5` and `socs_sys7` only; N stocks not ingested |
 | Nitrate-N | mg NO₃-N kg⁻¹ | 3–8 | Year 3 `socs_sys5` and `socs_sys7` only |
 | POXC (labile C) | — | 0, 6, 8 only | not ingested; *Data in Brief* Supplementary Table 3 |
 | Bulk density | g cm⁻³ | 4, 7, 8 | five PLOS ONE systems; the paper measured Years 3 and 7, see Open follow-ups |
+| Cover crop shoot dry matter | Mg ha⁻¹ | 1–8 | season-end, treatment means of 4 plots, `socs_sys3`–`socs_sys8`; read from Brennan and Boyd (2012) Fig. 5 |
 
 SOC stock and SOC concentration are block-level in every year: 288 rows
 each (8 systems × 4 blocks × Years 0–8), from *Data in Brief*
@@ -92,8 +117,12 @@ same table: Year 3 for `socs_sys5` and `socs_sys7`, and Years 4–8 for the
 five PLOS ONE systems. The other 180 block values of each in Supplementary
 Table 1 are not yet ingested: Years 0–2 for all 8 systems (96), Year 3 for
 the other six systems (24), and `socs_sys3`, `socs_sys6` and `socs_sys8` in
-Years 4–8 (60). The 216 ingested rows have `observation_level` and
-`reported_units` blank. No rows come from the PLOS ONE S1 Table.
+Years 4–8 (60). Supplementary Table 1 prints one unit, mg kg⁻¹ soil, over
+its total organic C, total N and nitrate N columns; the rows record it with
+the element each column names (`mg C kg-1 soil`, `mg N kg-1 soil`,
+`mg NO3-N kg-1 soil`). All are on air-dried soil (*Data in Brief* p. 18).
+Total N is printed to 100 mg kg⁻¹ in Years 0–5 and to 10 mg kg⁻¹ in
+Years 6–8. No rows come from the PLOS ONE S1 Table.
 
 ---
 
@@ -113,21 +142,103 @@ Years 4–8 (60). The 216 ingested rows have `observation_level` and
   cores, and `elemental_analysis` the concentration measurement.
 - **Harvest indices** (from White et al. 2020b, citing Brennan
   unpublished): romaine lettuce hearts HI = 0.26 (~74% of shoot biomass
-  left as residue); broccoli HI = 0.24 (~76% left as residue). Recorded on
-  the harvest rows in `managements`.
+  left as residue); broccoli HI = 0.24 (~76% left as residue). Both are
+  one value per crop for the whole study: *Data in Brief* (p. 3) calls them
+  typical and assumes them for every crop, and Brennan and Smith (2017,
+  p. 2211) give the broccoli 0.24 as typical, citing Smith (unpublished
+  data, 2014). The 104 marketed harvest rows carry them as `harvest_index`
+  in `attributes_keyvalue` (0.26 on the 64 lettuce rows, 2004–2011,
+  `harvested_component=heart`; 0.24 on the 40 broccoli rows, 2006–2010),
+  with the source in `notes`; the 2004 spinach and 2005 broccoli rows,
+  incorporated unharvested, carry none. For broccoli N export *Data in
+  Brief* (p. 18) multiplies shoot N by 0.31 (Smith et al. 2016), not 0.24;
+  that factor is not recorded.
+
+### Cover crop biomass (Brennan and Boyd 2012)
+
+48 rows of `cover_crop_shoot_dry_matter_Mg_ha`: season-end (February or
+March) total shoot dry matter for `socs_sys3`–`socs_sys8`, Years 1–8, each
+the mean of the 4 blocks (`n = 4`, `observation_level = treatment_mean`).
+Shoots were hand clipped from one 50 × 100 cm quadrat per plot and oven
+dried at 65 °C (method `cover_crop_quadrat_clipping`). Year *k* is the
+winter cover crop planted in fall 2002 + *k*; dates are the season-end
+sampling dates in the paper's Table 2. Seeding rates (1x / 3x, kg ha⁻¹):
+rye 90 / 270 (`socs_sys7` / `socs_sys8`), mustard 11 / 33 (`socs_sys5` /
+`socs_sys6`), legume–rye 140 / 420 (`socs_sys3` / `socs_sys4`).
+
+- **Read from a figure.** The paper prints the yearly values only in
+  Fig. 5, a raster image. `digitize_brennan_boyd_2012_fig5.R` reads them
+  and writes `brennan_boyd_2012_fig5_digitized.csv` (values, intervals and
+  marker positions): the y axis is calibrated per panel from the gridlines
+  (about 23.6 px per Mg ha⁻¹), and the filled (1x) and open (3x) markers are
+  located by shape next to each year tick. Read error is about
+  0.1 Mg ha⁻¹. The figure itself is not checked in; the script takes the
+  image from the user's own copy of the paper, and stops if any system's
+  8-year mean is more than 0.1 Mg ha⁻¹ off the paper's.
+- **Checked against the paper's stated means.** The digitized 8-year means
+  agree with the means the paper prints (Fig. 6) within 0.05 Mg ha⁻¹ for
+  all six systems (rye 7.13 / 7.1 and 7.18 / 7.2; legume–rye 6.88 / 6.9
+  and 7.50 / 7.5; mustard 5.54 / 5.5 and 5.75 / 5.7).
+- **The stated 8-year means are not separate rows.** They are the average
+  of these same 48 values, so adding them would count the data twice.
+- **Confidence intervals** (95%) are kept in `attributes_json` only where
+  both ends of the error bar were found cleanly (33 of 48); elsewhere the
+  two series' bars overlap.
+- **Systems 1 and 2** were cover cropped only in Years 4 and 8, and are not
+  in this figure; see Open follow-ups.
 
 ---
 
 ## Dates
 
-The papers describe management as seasonal windows (e.g. "cover crops
-planted in fall, incorporated in late winter/early spring"). No exact
-calendar dates are given for any management event in any year.
+The papers give the vegetable management only as seasons (Brennan and Boyd
+2012: "romaine lettuce from May to June or July"; White et al. 2020b: "from
+May to June"). Brennan and Boyd (2012) Table 2 gives each winter's residue
+incorporation, cover crop planting, last cover crop irrigation and
+termination (flail mowing) dates for the six annually cover-cropped
+systems, and Brennan and Smith (2017) give the Year 4 and Year 8 planting
+dates for `socs_sys1` and `socs_sys2`. Those rows carry the printed dates
+(`min_date = max_date`, or the printed range); every other row carries a
+window built from the papers' wording (table below), with the source
+summarized in `notes`. **Point dates are never invented.**
 
-Each `managements` row therefore carries the paper's stated season bounds
-in `min_date` / `max_date` (e.g. spring planting →
-`min_date = 2005-03-01`, `max_date = 2005-05-31`), with a `notes` field
-recording the source phrase. **Point dates are never invented.**
+Three things the rows state as assumptions or caveats:
+
+- The spring spading after an annual cover crop is taken as the Table 2
+  termination day: Brennan and Boyd (2012) say the cover crops "were
+  terminated by flail mowing and the residue was incorporated with one pass
+  using a spader", but do not date the spading.
+- `socs_sys1` and `socs_sys2` take the annual systems' Table 2 residue
+  incorporation dates and bed preparation windows, because *Data in Brief*
+  says tillage and harvest schedules were the same in every system.
+- Table 2 prints the Year 2 residue incorporation as approximate (≈ 11
+  September 2004); those rows keep 11 September and say so. Brennan and
+  Smith (2017) put the 2010 incorporation 12 days before 25 October (13
+  October) where Table 2 says 14 October, so those rows carry 13 to 14
+  October.
+
+The calendar runs from the 30 September 2003 residue incorporation before
+the Year 1 cover crop to the Year 8 spading in August 2011. Year 1's second
+crop is baby leaf spinach; Years 2–7 grow broccoli; Year 8 grows lettuce
+only. The windows:
+
+| Rows | Window | Source |
+| ---- | ------ | ------ |
+| spring spading | `socs_sys3`–`socs_sys8`: the Table 2 termination date; `socs_sys1` and `socs_sys2`: February or March in fallow winters, ending before the bed formation, and in 2007 and 2011 from the last biomass sampling day to 30 days before the bed formation (16–18 March 2007, 9–11 March 2011) | Brennan and Boyd 2012; White et al. 2020b; Brennan and Smith 2017 |
+| compost and pelleted fertilizer before lettuce | the last Table 2 termination day + 30 days (72 in Year 6, 2009) to 31 May, in all eight systems | White et al. 2020b (after the 30 to 42 day decomposition, 72 in Year 6, and the lister bed formation; before the beds were top shaped and the lettuce transplanted in May; the top shaping is not dated, so the window runs to 31 May) |
+| lettuce planting, harvest | May (from 24 May in 2009); June to July (June in 2011) | Brennan and Boyd 2012; White et al. 2020b |
+| compost and pelleted fertilizer before the second crop | 1 June to the end of its planting window | White et al. 2020b (when preparing the beds after the lettuce harvest) |
+| spinach (2004) | seeded in July; ended between 1 August and the residue incorporation (≈ 11 September) | Brennan and Boyd 2012; White et al. 2020b |
+| broccoli (2005–2010) | planted July or August; harvested from 1 September (30 September in 2010) to the last day of the Table 2 residue incorporation | Brennan and Boyd 2012; Brennan and Smith 2017 |
+| liquid fertilizer, vegetable irrigation | the crop's planting start to its harvest end | Brennan and Boyd 2012 |
+| subsoiling to about 1 m | the second crop's harvest start to the cover crop planting | White et al. 2020b; Brennan and Boyd 2012 |
+| fall residue incorporation | the Table 2 date, in all eight systems; flail mowing, then spading to 30 cm among the other passes | Brennan and Boyd 2012; White et al. 2020a; White et al. 2020b |
+| cover crop irrigation | planting to the Table 2 last irrigation; the single Year 4 application on 5 November 2006 | Brennan and Boyd 2012 (Table 2, Fig. 2) |
+| Year 8 bed disking, ripping and spading | June 2011; August 2011; August 2011 | White et al. 2020b |
+
+In 2009 the lettuce, compost and pelleted fertilizer windows are only 24 to
+31 May, because White et al. (2020b) report a 72 day decomposition after
+wet spring weather and Brennan and Boyd (2012) plant the lettuce in May.
 
 SOC, total N and nitrate-N rows use the fall sampling window of each year
 (August for Year 8). The Year 0 and Year 6 rows instead carry 13 October
@@ -141,15 +252,63 @@ have their own date question. Both are in Open follow-ups.
 ## Curation Decisions and Caveats
 
 - **Compost characterization.** Urban yard-waste compost, applied at
-  7.6 Mg ha⁻¹, ~15 g N kg⁻¹, recorded as `event_type = compost_application`.
-  C:N was measured in only 4 of the 8 study years (range 18–28, mean 22);
-  captured at the source level, not per-year, since per-year values are not
-  recoverable from the publication.
-- **Quadrennial cover crop schedule.** Confirmed from the companion paper:
-  the quadrennial cover crop was planted in Years 3 and 7 (fall 2006 and
-  fall 2010). Year 0 pre-study (fall 2003) all systems received legume-rye;
-  counting from there gives the next quadrennial plantings at fall 2006 and
-  fall 2010.
+  7.6 Mg ha⁻¹ oven dry before each vegetable crop in the seven compost
+  systems (`socs_sys2`–`socs_sys8`): 15 applications, 114 Mg ha⁻¹ per
+  system over the study (*Data in Brief* Table 1, footnote 5; White et al.
+  2020b Table 1, which prints the 114 for its Systems 2–5; Brennan and Boyd
+  2012; Brennan and Smith 2017, which gives 15.2 Mg ha⁻¹ a year for
+  Years 1–7). White et al. (2020b) print the second application of each
+  year as "7.6 kg ha-1", a unit slip; the total needs Mg. These 105
+  applications are the `managements` rows with `mgmttype = fertilization`
+  and units `Mg ha-1 (oven-dry)`, so a filter on `compost_application`
+  misses them; the only Salinas `compost_application` row is the 2003
+  establishment compost. Twelve of the 105 (`fertilization-0008`–`0011`,
+  `0050`–`0054` and `0057`–`0059`) had been entered as 8, which put
+  `socs_sys2`–`socs_sys6` at 114.4–115.2 Mg ha⁻¹; they were corrected to 7.6
+  in the workbook on 2026-11-03
+  ([ccmmf/organization#297](https://github.com/ccmmf/organization/issues/297)).
+  White et al. (2020b) give the compost's C, 317 g C kg⁻¹, and its C:N,
+  measured in only 4 of the 8 study years (range 18–28, mean 22); together
+  they put N near 14 g N kg⁻¹ (11–18 across that C:N range). None of the
+  papers used here reports the N concentration itself, so the rows'
+  `N_content_g_kg=15` in `attributes_keyvalue` has no source yet (see Open
+  follow-ups). C:N is not recorded on the rows, and the papers give no
+  per-year values.
+- **Fertilizer N.** Pelleted preplant organic fertilizer (Foster Poultry
+  Farms 4-4-2 or True Organic 8-1-1) in all eight systems (Brennan and Boyd
+  2012 for their six systems, White et al. 2020b for their five; *Data in
+  Brief*: inputs equal across systems): about 56 kg N ha⁻¹ before lettuce,
+  22 before the 2004 spinach, 112 before the 2005 broccoli and 134 before
+  broccoli in 2006–2010 (Brennan and Boyd 2012; White et al. (2020b) give
+  55–66 for lettuce and 134–170 in total for broccoli). Liquid organic
+  fertilizer through the drip brought lettuce to 73 kg N ha⁻¹ and broccoli
+  to 134 (2005) or 168 (2006–2010); the liquid rows carry the difference,
+  17, 22 and 34 kg N ha⁻¹, as derived values
+  (`derived=total_minus_pelleted`). White et al. (2020b) say the liquid
+  fertilizer was used from Year 2, so 2004 has pelleted rows only, although
+  they also say it brought each lettuce crop to 73 kg N ha⁻¹.
+- **Irrigation.** No paper gives irrigation depths for the vegetables: the
+  rows record drip for lettuce and broccoli (assumed for the 2004 lettuce,
+  since the papers name the drip as the carrier of the liquid fertilizer,
+  which began in Year 2) and no method for the 2004 spinach, with `level`
+  NA. The cover crops' establishment irrigation is in Brennan and Boyd
+  (2012) Fig. 2: 45, 13, 32, 19, 52, 42, 49 and 19 mm in
+  Years 1 to 8, on 6, 2, 3, 1, 7, 5, 3 and 3 days (`application_days`);
+  Brennan and Smith (2017) give the same 19 mm for `socs_sys1` and
+  `socs_sys2` in Years 4 and 8. These are the first `irrigation` rows in
+  `managements` and the first with units `mm`.
+- **Unharvested crops.** The 2004 spinach and the 2005 broccoli did not
+  meet market standards and were incorporated, not harvested (White et al.
+  2020b; Brennan and Boyd 2012: insect pests and disease). Their harvest
+  rows carry `harvested_component=none` and `marketed=no`.
+- **Quadrennial cover crop schedule.** Year 0 is the pre-study baseline
+  soil sampling (fall 2003). Per Brennan and Boyd (2012), the whole field
+  grew a legume–rye cover crop in the winter before the trial (2002–03),
+  and the systems' different cover crops start with the fall 2003 planting
+  (cover crop Year 1, planted 16 October 2003). Brennan and Smith (2017)
+  date the quadrennial cover crop: planted 2 November 2006 and 27 October
+  2010, cover crop Years 4 and 8, every fourth winter counting from the
+  pre-trial legume–rye.
 - **Pre-study site history.** 1990–1996 hay production and mixed
   vegetable / sugar beet trials; 1997–2003 occasional vegetable trials and
   cover crops with minimal compost or fertilizer inputs and frequent fallow.
@@ -164,9 +323,9 @@ have their own date question. Both are in Open follow-ups.
   compost control, to the switch to spading to 30 cm and two fertilized,
   irrigated crops a year, which likely broke up macroaggregates built by
   earlier cover crop roots and exposed the SOC they protected. The routine
-  rate, 7.6 Mg ha⁻¹ dry weight before each vegetable crop, is on a different
-  basis. Currently a single `treatment_id = all_systems` pre-establishment
-  row in `managements`.
+  rate, 7.6 Mg ha⁻¹ oven dry before each vegetable crop, is on a different
+  basis. Currently a single `managements` row, `compost_application-0001`,
+  with `treatments.name = All systems (pre-study establishment)`.
 - **No GHG fluxes.** This dataset has no N₂O, CH₄, or CO₂ measurements —
   explicitly noted as a limitation in the paper. It supports SOC magnitude
   and treatment-contrast validation only.
@@ -305,6 +464,12 @@ whether the snapshot holds the uncorrected or the corrected values.
 - `FILLED_ZOTERO_XLSX` — SOC concentration, total N and nitrate-N rows,
   transcribed from *Data in Brief* Supplementary Table 1.
 - `FILLED_SITE_DATA_XLSX` — bulk density rows.
+- `FILLED_PUBLICATION_FIGURE` — cover crop shoot dry matter rows, read
+  from Brennan and Boyd (2012) Fig. 5.
+
+`managements` rows have no `fill_status`: `citation` names the paper each
+date or rate comes from, `notes` summarizes its wording, and the liquid
+fertilizer rows carry `derived=total_minus_pelleted`.
 
 ## Open follow-ups
 
@@ -318,16 +483,30 @@ whether the snapshot holds the uncorrected or the corrected values.
   (`010_prepare_observations.R`, `020_build_priors.R`) from the corrected
   observations, after refreshing the observation copy that workflow reads.
   Targets scale by 0.905 and their variances by 0.819 (issue #6).
-- Ingest the remaining 180 total N and 180 nitrate-N block values from
-  Supplementary Table 1, and fill `observation_level = replicate` and
-  `reported_units` on the existing 216 rows (workbook write, then
-  re-ingest). Correct the `total_N_conc_mg_kg` and `nitrate_N_mg_kg` notes
-  in `variables` at the same time; they say Years 0–8.
+- Ingest the other 180 total N and 180 nitrate-N block values of
+  Supplementary Table 1. The uningested `white-additional-data` tab already
+  holds 72 of each (the five PLOS ONE systems in Years 0–2, and
+  `socs_sys1`, `socs_sys2` and `socs_sys4` in Year 3); its other 108 of
+  each repeat rows already in `observations`, so copy only the 72, the
+  nitrate rows with method `colorimetric_nitrate` (the tab's
+  `colorimetric_nitrate_0_30cm` is not in `methods`), and as numbers: 32 of
+  its 360 N values read back with a thousands separator (`1,300`). The 108
+  of each for `socs_sys3`, `socs_sys6` and `socs_sys8` are only in
+  Supplementary Table 1, whose header cell D4 ends in two non-breaking
+  spaces. Update the two `variables` notes when they land.
 - Check the Year 0 and Year 6 observation dates. If the 0–30 cm composite
   samples were not taken on 13 October 2003 and 30 October 2009, give
   those rows the fall window used in the other years.
 - Confirm the per-year vs pooled treatment of the 2003 establishment
-  compost row across the 8 systems.
+  compost row across the 8 systems, and re-date it: its window, 1 October
+  to 12 November 2003, runs past the Year 0 sampling (13 October 2003) and
+  the Year 1 cover crop planting (16 October 2003), while both papers put
+  the compost in the year before the trial.
+- Re-date the fall soil sampling rows. Their 1 October to 1 November
+  windows run past most cover crop plantings (White et al. 2020b sampled
+  "in the fall prior to cover crop planting"), the Year 6 date 30 October
+  2009 falls after the 29 October planting, and Brennan and Smith (2017)
+  print 1 November 2006 and 25 October 2010.
 - Reconcile the bulk density rows with their source. The 60 rows are
   Years 4, 7 and 8 for `socs_sys1`, `socs_sys2`, `socs_sys4`, `socs_sys5`
   and `socs_sys7`, recorded at 0–30 cm and cited to *Data in Brief*, and
@@ -336,6 +515,25 @@ whether the snapshot holds the uncorrected or the corrected values.
   Brief* Supplementary Table 1 has no bulk density column. The
   `study_year` 4 rows are dated fall 2006, the Year 3 window, so they may
   be the Year 3 measurement labelled as Year 4.
+- Add cover crop biomass for `socs_sys1` and `socs_sys2` (Years 4 and 8)
+  from Brennan and Smith (2017). Its every winter System 3 was seeded at
+  420 kg ha⁻¹, so it is `socs_sys4`, not `socs_sys3`.
+- Replace the figure-read values with plot data if the authors share it
+  (asked 2026-10-24).
+- Add the tillage the papers time only relative to other events: the
+  lister bed formation (the window of the compost before lettuce), the bed
+  reshaping after the lettuce harvest (the window of the compost before the
+  second crop), and the shallow weed control in the fallow winters
+  (`socs_sys1`, `socs_sys2`; "as needed", Brennan and Smith 2017).
+- Rebuild the Salinas SIPNET events from this calendar
+  (ccmmf/organization#297). Runs made before this change used the one year
+  late, compost only calendar.
+- Decide what the 105 Salinas compost rows carry as `N_content_g_kg`. They
+  say 15, cited to *Data in Brief*, which gives no compost N; the compost's
+  C and C:N put it near 14 (White et al. 2020b). Maltais-Landry et al.
+  (2016), which budgets N and P on these plots
+  (<https://doi.org/10.1016/j.agee.2016.03.007>), may report it and has not
+  been checked.
 
 ---
 
