@@ -20,6 +20,10 @@ datasets — US-Bi2 (this one), `ameriflux_us_bi1_mvp` (alfalfa), and
 - **Exact-site soil publication** — source of the static soil carbon and
   nitrogen values.
   <https://doi.org/10.1016/j.jenvman.2021.113562>
+- **Hemes et al. (2019)**, *Agricultural and Forest Meteorology*. Table 1
+  harvested carbon for 2017; the accepted manuscript is open on eScholarship
+  (CC BY).
+  <https://doi.org/10.1016/j.agrformet.2019.01.017>
 
 Annual flux values come from the source products and publications listed below.
 Soil properties are transcribed from the
@@ -45,8 +49,10 @@ exact-site publication only where AmeriFlux BADM/BIF does not carry them.
 
 | Variable | Units | Rows | Level |
 |---|---|---|---|
+| NEE (AmeriFlux FLUXNET-1F) | g C m⁻² year⁻¹ | 7 | `site_year_total` |
 | CH₄ flux (FLUXNET-CH4) | g C m⁻² year⁻¹ | 2 | `site_year_total` |
 | CH₄ flux (Anthony and Silver 2021, chambers) | mg CH₄ m⁻² year⁻¹ | 3 | `site_year_total` |
+| N₂O flux (Anthony and Silver 2021, chambers) | g N₂O m⁻² year⁻¹ | 3 | `site_year_total` |
 | Soil carbon content | % | 1 | `site_layer`, 0–15 cm |
 | Soil nitrogen content | % | 1 | `site_layer`, 0–15 cm |
 
@@ -54,6 +60,21 @@ exact-site publication only where AmeriFlux BADM/BIF does not carry them.
 Given the drained peat setting CH₄ is the informative target. Soil is a **single
 0–15 cm layer at one time**, so the dataset supports flux validation, not a
 soil-carbon trajectory.
+
+**The mass basis differs by row type**, and `reported_units` on each row
+gives it; `variables.csv` declares `CH4_flux` and `NEE` as
+`source-reported units`. Values are kept as published, and converting is
+left to the consumer.
+
+- The FLUXNET-CH4 rows (`fluxnet_ch4_community_product_v1_appendix_b_v2`,
+  tower) are CH₄-C, `g C m-2 yr-1`.
+- The Anthony and Silver (2021) Table 1 rows
+  (`publication_anthony_silver_2021_table_1`, nine automated chambers in
+  the US-Bi2 field) are gas mass, `mg CH4 m-2 y-1` and `g N2O m-2 y-1`.
+  They report years 1–3 of the same chamber record curated in
+  `anthony_bouldin_2024` (Anthony and Silver 2024, Methods), so the two are
+  not independent (see that report).
+- NEE (`ameriflux_fluxnet_1f_us_bi2_v1_3_r1`) is carbon, `gC m-2 y-1`.
 
 
 **Annual NEE is curated from gap-filled products.** Earlier revisions of this dataset
@@ -92,6 +113,12 @@ run from July 1 through June 30 of the following year.
 - **Annual resolution only.** Site-year totals constrain annual carbon and
   methane budgets; they cannot constrain seasonal or event-scale dynamics
   even though the underlying record is half-hourly.
+- **Harvested carbon from Hemes et al. (2019).** The 2017 corn harvest
+  carbon (712 g C m⁻² yr⁻¹, `managements` event `delta-harvest-0015`) comes
+  from farmer records, converted by the authors at 44% C of dry matter with
+  corn harvested at 65% moisture. The ±164 is not a measured spread: for
+  single site years the authors assumed an SD of 23% of harvested carbon. It
+  is carbon removed at harvest, not total aboveground biomass.
 - **Empty `variable` header repaired.** The `observations` tab had an empty
   header cell over the column holding the variable names, so the key column
   read as unnamed and its foreign key could not resolve. The header was set
