@@ -7,7 +7,7 @@
 # on more than one citation, empty observation_level, reported_units or
 # mgmttype, and units variables.csv does not declare all warn, so a workbook in
 # progress still passes. this is what surfaces new gaps. the known ones are
-# listed under Known warnings in the README, and tests/testthat/test-integrity.R
+# listed under Known warnings in docs/data-reference.qmd, and test-integrity.R
 # caps them so that a new one fails the tests.
 #
 # depends only on base R, jsonlite, and readr; logging is plain base R messages.

@@ -42,7 +42,8 @@ test_that("validate_data runs in warn mode without error", {
 # ratchets on known warnings. validate.R only warns, so it cannot tell a known
 # warning from a new one; these tests can. each known gap may shrink but not
 # grow or spread to other rows. when a fix lands, lower the cap or make the
-# test strict in the same change. README "Known warnings" gives the reasons.
+# test strict in the same change. "Known warnings" in docs/data-reference.qmd
+# gives the reasons.
 resource_named <- function(name) Find(function(r) r$name == name, dp$resources)
 
 test_that("observation repeats stay within the known Russell Ranch rows", {
@@ -102,7 +103,8 @@ test_that("coverage repeats do not grow", {
   expect_lte(sum(repeated_rows(cv, resource_named("coverage"))), 7)
 })
 
-# the README Known warnings, by table and check; any other warning is new
+# the Known warnings in docs/data-reference.qmd, by table and check; any other
+# warning is new
 test_that("validate warns only about the known gaps", {
   paths <- file.path(root, vapply(dp$resources, function(r) r$path, character(1)))
   skip_if_not(all(file.exists(paths)), "data not fully generated yet")
@@ -122,6 +124,6 @@ test_that("validate warns only about the known gaps", {
   warns <- sub("^WARNING: ", "", grep("^WARNING: ", msgs, value = TRUE))
   new <- warns[!grepl(paste0("^(", paste(known, collapse = "|"), ")"), warns)]
   expect_identical(new, character(0),
-    info = "a warning not listed under Known warnings in README"
+    info = "a warning not listed under Known warnings in docs/data-reference.qmd"
   )
 })
