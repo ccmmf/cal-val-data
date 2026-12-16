@@ -127,9 +127,9 @@ with the source phrase in `notes`. **Point dates are never invented.**
 - **Emitter-level N₂O.** Fluxes are the archive's emitter-level values, not
   a whole-orchard areal average and not an area-weighted combination of the
   three chambers (next bullet); downstream comparison must say so. The
-  `methods` row, the variable description and the row notes still describe
-  an upscaling across the three collar zones; that text comes from the
-  workbook and needs the same correction there.
+  `methods` row and the row notes still describe an upscaling across the
+  three collar zones; that text comes from the workbook and needs the same
+  correction there.
 - **What the distances from the emitter can support.** Trees are 4.3 m apart
   along the row and rows 6.4 m apart, with a surface drip hose and an emitter
   every 3.7 m. The chambers sit 0, 50 and 150 cm from an emitter, across the
@@ -143,7 +143,7 @@ with the source phrase in `notes`. **Point dates are never invented.**
   the six `zone_mean` bulk density rows. Of the by-position data, only bulk
   density is curated; N₂O is curated at emitter level. Total C and total N
   are 0–30 cm cores reported per treatment (n = 3), not by distance.
-  The curated N₂O values (`N2O_flux_g_N_ha_d`) are the archive's emitter
+  The curated N₂O values (`N2O_flux`) are the archive's emitter
   values (`Qdripemitter.csv`; all 54 rows match). `QdripZone.csv` has all
   three chambers for all 54 date × replicate cases; on 2019-04-22 and
   2019-05-06 the No Compost chambers are labelled `FJ-BL` rather than
