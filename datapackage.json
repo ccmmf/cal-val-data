@@ -760,7 +760,7 @@
           {
             "name": "name",
             "type": "string",
-            "description": "variable key; observations.variable refers to it. A snake case name, often ending in its unit (e.g. SOC_stock_Mg_ha), or a PEcAn standard name (e.g. NEE, SoilTemp); where one name covers several AmeriFlux sensor series, the series follows a double underscore (e.g. SoilTemp__TS_1_1_1)"
+            "description": "variable key; observations.variable refers to it. A snake case name for the quantity alone, without crop or unit, which are in observations.crop and observations.reported_units (e.g. soil_organic_carbon_content, grain_dry_yield), or a PEcAn standard name (e.g. NEE, Tair); where one name covers several AmeriFlux sensor series, the series follows a double underscore (e.g. SoilTemp__TS_1_1_1)"
           },
           {
             "name": "description",
@@ -770,12 +770,12 @@
           {
             "name": "units",
             "type": "string",
-            "description": "units the variable is expressed in; `source-reported units` where they vary by source, and separate daily and annual units for some flux variables. A row's own unit is observations.reported_units, which can differ (e.g. CH4_flux)"
+            "description": "units the variable is expressed in; where sources keep different units, each is listed, separated by `;` (e.g. `kg ha-1; Mg ha-1`), or the entry is `source-reported units`. A row's own unit is observations.reported_units, which can differ (e.g. CH4_flux)"
           },
           {
             "name": "notes",
             "type": "string",
-            "description": "free text on the variable: source, level, systems and years covered for curated targets, or the PEcAn standard name mapping and AmeriFlux source variable for flux and weather series"
+            "description": "free text on the variable: source, level, systems and years covered for curated targets, the names a renamed variable replaces, or the PEcAn standard name mapping and AmeriFlux source variable for flux and weather series"
           }
         ],
         "primaryKey": [
