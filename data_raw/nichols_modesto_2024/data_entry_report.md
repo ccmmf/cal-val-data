@@ -141,12 +141,12 @@ with the source phrase in `notes`. **Point dates are never invented.**
   area-weighted N₂O estimates"). Neither the published nor the derived
   values are measured field-scale fluxes, so a model's field-scale N₂O
   should not be compared with them in absolute terms without stating the
-  spatial assumption. They remain usable for the compost-vs-control contrast if the
-  weighting is stated, but the contrast is also sensitive to it: compost
-  lowers N₂O by 10% to 43% depending on the weighting. The `methods` row
-  and the row notes still describe an upscaling across the three collar
-  zones; that text comes from the workbook and needs the same correction
-  there.
+  spatial assumption. They remain usable for the compost-vs-control
+  contrast if the weighting is stated, but the contrast is also sensitive
+  to it: compost lowers N₂O by 10% to 43% depending on the weighting. The
+  `methods` row and the row notes still describe an upscaling across the
+  three collar zones; that text comes from the workbook and needs the same
+  correction there.
 - **Fluxes floored at zero.** The archive sets a chamber's flux to 0 where
   its N₂O concentration slope is negative: 10 of the 162 chamber values in
   the 2019 season are 0, each with a negative slope. The chamber values and
@@ -218,9 +218,9 @@ with the source phrase in `notes`. **Point dates are never invented.**
 The curated `N2O_flux` rows keep the archive's emitter values unchanged.
 `weight_chamber_n2o.R` recomputes an equal-weight and three area-weighted
 alternatives from the three chamber fluxes in `QdripZone.csv` and writes
-them beside the published value in `n2o_flux_chamber_weighting.csv`. These are **derived estimates
-that rest on the spatial assumptions below, not observations**, and they
-are not in `data/`.
+them beside the published value in `n2o_flux_chamber_weighting.csv`. These
+are **derived estimates that rest on the spatial assumptions below, not
+observations**, and they are not in `data/`.
 
 ### Assumptions
 

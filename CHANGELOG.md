@@ -54,9 +54,9 @@ Changes to datasets, schemas, and curation workflows are documented here.
   area weighted by trapezoidal integration across the row to 1.5, 2 and
   3.2 m. From the published values to the 3.2 m estimate, the means rise
   from 2.23 to 4.32 (No Compost) and from 1.28 to 3.90 g N₂O-N ha⁻¹ d⁻¹
-  (Compost), and the compost reduction falls from 43% to 10%. The derived values are not in `data/`; the
-  curated `N2O_flux` rows are unchanged, and `test-nichols-modesto.R`
-  checks that they still equal the published values
+  (Compost), and the compost reduction falls from 43% to 10%. The derived
+  values are not in `data/`; the curated `N2O_flux` rows are unchanged, and
+  `test-nichols-modesto.R` checks that they still equal the published values
   ([ccmmf/cal-val-data#27](https://github.com/ccmmf/cal-val-data/pull/27)).
 
 ### Changed
