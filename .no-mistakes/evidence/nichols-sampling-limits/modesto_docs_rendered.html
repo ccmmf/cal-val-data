@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Modesto N2O limits and derived estimates (rendered excerpt, commit 22dbd61)</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Modesto N2O limits and derived estimates (rendered
+excerpt, commit 22dbd61)</h1>
+</header>
+<h1 id="readme-nichols_modesto_2024-and-coverage-note">README:
+nichols_modesto_2024 and coverage note</h1>
+<h3 id="nichols_modesto_2024">nichols_modesto_2024</h3>
+<p>Long term compost orchard with high frequency low concentration drip
+fertigation (about 195 kg N ha-1 across 14 events). N2O measured by
+closed static chamber at 0, 50 and 150 cm from a drip emitter on 9 dates
+(Dec 2018 to Aug 2019), 3 replicate arrays per treatment. Soil total C,
+total N, and bulk density are single timepoint (August 2019), so this
+dataset supports N2O contrast validation but not a SOC trajectory.</p>
+<p>Curated N2O is the archive's emitter value, which is one fifth of the
+highest of the three chambers, not an area weighted or field scale flux.
+It supports the compost vs no compost contrast if the spatial weighting
+is stated, and absolute field scale N2O validation only under a stated
+spatial assumption; as published it is not a field scale magnitude. The
+contrast also depends on that weighting: compost lowers N2O by 43% in
+the published values and by 10% when the chambers are weighted by area
+across the full 6.4 m row spacing, with the 150 cm flux held constant
+over the unsampled alley. Those area weighted estimates are derived, not
+observed, and are kept beside the published values in
+<code>data_raw/nichols_modesto_2024/</code> rather than in
+<code>data/</code>; the <a
+href="data_raw/nichols_modesto_2024/data_entry_report.md">Modesto
+report</a> gives their assumptions and how to regenerate them.</p>
+<table>
+<thead>
+<tr class="header">
+<th>System</th>
+<th>Treatment contrast</th>
+<th style="text-align: center;">ΔSOC magnitude</th>
+<th style="text-align: center;">ΔSOC contrast</th>
+<th style="text-align: center;">N2O magnitude</th>
+<th style="text-align: center;">N2O contrast</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Perennial woody (orchard / vineyard)</td>
+<td>one management contrast with known history</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">limited, see note</td>
+<td style="text-align: center;">yes</td>
+<td>nichols_modesto_2024 (single timepoint SOC)</td>
+</tr>
+</tbody>
+</table>
+<p>different measurement supports and are not interchangeable. Modesto
+N2O magnitude is marked limited: its values are emitter scale, not field
+scale, so they support absolute field scale N2O validation only under a
+stated spatial assumption, while the contrast holds if the weighting is
+stated (see <a href="#nichols_modesto_2024">nichols_modesto_2024</a>).
+data/coverage.csv still has 1 in that cell until the workbook coverage
+tab is changed. The mass basis</p>
+<h1 id="report-limits-for-absolute-n2o-validation">Report: limits for
+absolute N2O validation</h1>
+<ul>
+<li><strong>Limits for absolute N₂O validation.</strong> The curated
+fluxes are the archive's emitter-level values, not a whole-orchard areal
+average and not an area-weighted combination of the three chambers (see
+"What the distances from the emitter can support"). Each is one fifth of
+the highest of three chambers that all sit within 1.5 m of the drip
+line, in rows 6.4 m apart. Weighting the same chambers equally or by
+area gives treatment means about two to three times larger (3.5 to 5.5
+against 1.3 to 2.2 g N₂O-N ha⁻¹ d⁻¹), and any field-scale weighting
+still extrapolates the 150 cm chamber over the unsampled alley ("Equal
+and area-weighted N₂O estimates"). Neither the published nor the derived
+values are measured field-scale fluxes, so a model's field-scale N₂O
+should not be compared with them in absolute terms without stating the
+spatial assumption. They remain usable for the compost-vs-control
+contrast if the weighting is stated, but the contrast is also sensitive
+to it: compost lowers N₂O by 10% to 43% depending on the weighting. The
+<code>methods</code> row and the row notes still describe an upscaling
+across the three collar zones; that text comes from the workbook and
+needs the same correction there.</li>
+</ul>
+<h2 id="equal-and-area-weighted-n₂o-estimates">Equal and area-weighted
+N₂O estimates</h2>
+<p>The curated <code>N2O_flux</code> rows keep the archive's emitter
+values unchanged. <code>weight_chamber_n2o.R</code> recomputes an
+equal-weight and three area-weighted alternatives from the three chamber
+fluxes in <code>QdripZone.csv</code> and writes them beside the
+published value in <code>n2o_flux_chamber_weighting.csv</code>. These
+are <strong>derived estimates that rest on the spatial assumptions
+below, not observations</strong>, and they are not in
+<code>data/</code>.</p>
+<h3 id="assumptions">Assumptions</h3>
+<p>Following the rectangular layout in Fig. 2 of Nichols et al.
+(2024):</p>
+<ul>
+<li>the orchard floor is symmetric across the tree row, so one side
+stands for both;</li>
+<li>wetting is continuous along the drip line, and the array at one
+emitter represents the fluxes along it;</li>
+<li>flux varies linearly between the chambers at 0, 50 and 150 cm from
+the emitter, across the row;</li>
+<li>flux beyond 150 cm equals the 150 cm flux.</li>
+</ul>
+<p>Trapezoidal integration perpendicular to the drip line, from the
+emitter out to a half width W, gives each chamber half of each interval
+it bounds, and the 150 cm chamber also the remaining W − 1.5 m. Each
+weight is that width divided by W:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Weighting</th>
+<th style="text-align: right;">W (m)</th>
+<th style="text-align: right;">0 cm</th>
+<th style="text-align: right;">50 cm</th>
+<th style="text-align: right;">150 cm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Equal chamber weights</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">33.3%</td>
+<td style="text-align: right;">33.3%</td>
+<td style="text-align: right;">33.3%</td>
+</tr>
+<tr class="even">
+<td>Measured transect</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">0.25 m (16.7%)</td>
+<td style="text-align: right;">0.75 m (50.0%)</td>
+<td style="text-align: right;">0.50 m (33.3%)</td>
+</tr>
+<tr class="odd">
+<td>Wetted strip</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">0.25 m (12.5%)</td>
+<td style="text-align: right;">0.75 m (37.5%)</td>
+<td style="text-align: right;">1.00 m (50.0%)</td>
+</tr>
+<tr class="even">
+<td>Full orchard</td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">0.25 m (7.81%)</td>
+<td style="text-align: right;">0.75 m (23.44%)</td>
+<td style="text-align: right;">2.20 m (68.75%)</td>
+</tr>
+</tbody>
+</table>
+<p>The transect stops at the outermost chamber; the strip reaches 2 m,
+the across-row extent of the paper's 3.7 m × 2 m emitter rectangle; the
+full orchard reaches 3.2 m, half the 6.4 m row spacing and so the alley
+midpoint. In the full-orchard weighting 1.7 m of the 3.2 m, 53% of the
+orchard floor, is unsampled and carries the 150 cm flux; that
+extrapolation is the largest uncertainty in the estimate.</p>
+<h3 id="results">Results</h3>
+<p>Treatment means over the 9 dates and 3 arrays (27 cases per
+treatment), in g N₂O-N ha⁻¹ d⁻¹. These are means of sampling-date
+fluxes, not time-integrated totals; the dates are unevenly spaced.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Estimate</th>
+<th style="text-align: right;">No Compost</th>
+<th style="text-align: right;">Compost</th>
+<th style="text-align: right;">Lower with compost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Published emitter value (highest chamber / 5)</td>
+<td style="text-align: right;">2.23</td>
+<td style="text-align: right;">1.28</td>
+<td style="text-align: right;">43%</td>
+</tr>
+<tr class="even">
+<td>Equal chamber weights (derived)</td>
+<td style="text-align: right;">5.48</td>
+<td style="text-align: right;">3.47</td>
+<td style="text-align: right;">37%</td>
+</tr>
+<tr class="odd">
+<td>Measured transect, 1.5 m (derived)</td>
+<td style="text-align: right;">4.61</td>
+<td style="text-align: right;">3.47</td>
+<td style="text-align: right;">25%</td>
+</tr>
+<tr class="even">
+<td>Wetted strip, 2 m (derived)</td>
+<td style="text-align: right;">4.47</td>
+<td style="text-align: right;">3.67</td>
+<td style="text-align: right;">18%</td>
+</tr>
+<tr class="odd">
+<td>Full orchard, 3.2 m (derived)</td>
+<td style="text-align: right;">4.32</td>
+<td style="text-align: right;">3.90</td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr class="even">
+<td><em>Single chamber, 0 cm</em></td>
+<td style="text-align: right;">8.80</td>
+<td style="text-align: right;">3.06</td>
+<td style="text-align: right;">65%</td>
+</tr>
+<tr class="odd">
+<td><em>Single chamber, 50 cm</em></td>
+<td style="text-align: right;">3.57</td>
+<td style="text-align: right;">3.05</td>
+<td style="text-align: right;">14%</td>
+</tr>
+<tr class="even">
+<td><em>Single chamber, 150 cm</em></td>
+<td style="text-align: right;">4.07</td>
+<td style="text-align: right;">4.29</td>
+<td style="text-align: right;">−5%</td>
+</tr>
+</tbody>
+</table>
+<p>Compost lowers mean N₂O under every weighting, but by 10% to 43%. The
+reduction is concentrated at the emitter (65% at 0 cm, 14% at 50 cm, and
+5% higher with compost at 150 cm), so the more weight a scheme gives the
+outer chamber, the smaller the contrast.</p>
+<p>The full-orchard (3.2 m) weighting is the proposed working estimate
+for field-scale practice-change comparisons (<a
+href="https://github.com/ccmmf/cal-val-data/pull/27">ccmmf/cal-val-data#27</a>).
+It is an estimate under the assumptions above, not a measured
+field-scale flux, and the contrast it gives depends on them.</p>
+<h3 id="where-the-derived-values-are-kept">Where the derived values are
+kept</h3>
+<p>The derived estimates stay in this folder rather than in
+<code>data/observations.csv</code>:</p>
+<ul>
+<li>the curated tables are generated from the workbook, which this
+analysis does not edit, and a hand edit to <code>data/</code> would be
+lost on the next ingest;</li>
+<li>as extra <code>N2O_flux</code> rows they would sit beside the
+published rows with the same site, treatment, replicate and date, and
+any consumer that selects Modesto N₂O by dataset and variable would
+count each case twice;</li>
+<li>they depend on spatial assumptions, not on a measurement.</li>
+</ul>
+<p><code>n2o_flux_chamber_weighting.csv</code> has one row per date,
+treatment and replicate array (54 rows): <code>chamber_0cm</code>,
+<code>chamber_50cm</code> and <code>chamber_150cm</code> (the archive's
+<code>n2oN_rect_mg_ha_day</code> ÷ 1000),
+<code>highest_chamber_cm</code>, <code>published_emitter</code>
+(<code>n2oN_emitter_mg_ha_day</code> ÷ 1000, the curated value before
+rounding to 2 decimals), the four <code>derived_</code> estimates, and
+<code>units</code>, which is <code>g N2O-N ha-1 day-1</code> on every
+row, the curated <code>reported_units</code>. Values are rounded to 4
+decimals, which is exact for the chamber and published values.
+<code>tests/testthat/test-nichols-modesto.R</code> checks that the
+curated rows still equal the published column and that the derived
+columns follow the weights above.</p>
+<h3 id="reproduce">Reproduce</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> data_raw/nichols_modesto_2024</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> weight_chamber_n2o.R</span></code></pre></div>
+<p>Needs <code>dplyr</code>, <code>readr</code> and <code>tidyr</code>.
+The script reads <code>QdripZone.csv</code> (figshare file 47518430, md5
+<code>74567475f426b4bcfa59c76d221eaf70</code>) and
+<code>Qdripemitter.csv</code> (figshare file 47518427, md5
+<code>af61c375c29720b1d51ce8203f709667</code>) from the USDA Ag Data
+Commons record, downloading both to temporary files and stopping on an
+md5 mismatch. It keeps the 2019 season (the 9 curated dates), maps block
+<code>2</code> to <code>no_compost</code> and <code>2C</code> to
+<code>compost</code>, and checks that there are 54 date × replicate
+cases with all three chambers, that every zero chamber flux has a
+negative slope, and that every published value equals the highest
+chamber divided by 5. It prints the counts above, the weights and the
+treatment means, and writes
+<code>n2o_flux_chamber_weighting.csv</code>.</p>
+<hr />
+</body>
+</html>

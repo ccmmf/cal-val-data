@@ -1,0 +1,3 @@
+0ad5c913900612996f3f1886f2cc6611  /tmp/nichols-run-hCEZ/n2o_flux_chamber_weighting.csv
+0ad5c913900612996f3f1886f2cc6611  data_raw/nichols_modesto_2024/n2o_flux_chamber_weighting.csv
+cmp exit: 0

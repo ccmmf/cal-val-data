@@ -1,0 +1,22 @@
+chamber cases: 54  emitter cases: 54  all 3 chambers: True
+published emitter == max(chamber)/5 in 54 of 54 cases
+highest chamber position counts: {0: 21, 50: 14, 150: 19}
+published below lowest chamber: 29
+3.2 m weights (m): 0.25 0.75 2.2  shares: [0.07812, 0.23438, 0.6875]
+rows in committed CSV: 54
+  max |CSV - oracle| derived_transect_1p5m: 8.88e-16
+  max |CSV - oracle| derived_strip_2m: 3.55e-15
+  max |CSV - oracle| derived_orchard_3p2m: 5.00e-05
+  max |CSV - oracle| published_emitter: 2.22e-16
+  max |CSV - oracle| chamber_0cm: 0.00e+00
+  max |CSV - oracle| chamber_50cm: 0.00e+00
+  max |CSV - oracle| chamber_150cm: 0.00e+00
+treatment means (no_compost, compost, reduction %):
+  published                2.23  1.28  43%
+  derived_transect_1p5m    4.61  3.47  25%
+  derived_strip_2m         4.47  3.67  18%
+  derived_orchard_3p2m     4.32  3.90  10%
+curated N2O_flux rows: 54; equal to published rounded to 2 dp: 54; units: {'g N2O-N ha-1 day-1'}
+curated rows that equal a derived value but not a published one: 0
+floored chambers: 10 of 162 | all negative slope: True
+cases with a floored chamber: 8 | smallest highest chamber in them (g): 0.552

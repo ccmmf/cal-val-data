@@ -1,0 +1,8 @@
+nichols-modesto: .............
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+                                                             test nb failed
+1 nichols_modesto_2024 N2O rows keep the published emitter values 13      0
+  skipped error
+1   FALSE FALSE
+exit=0

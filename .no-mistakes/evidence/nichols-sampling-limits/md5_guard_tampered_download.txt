@@ -1,0 +1,9 @@
+Error: md5 mismatch for QdripZone.csv (file:///tmp/nichols-md5-dft6/files/QdripZone.csv): expected 74567475f426b4bcfa59c76d221eaf70, got 2ef8771e6f7a20140d621c1f9da8f5e1
+Execution halted
+script exit=1
+files written in run dir: 0
+== control: same file:// route, untampered copy ==
+published emitter value = highest chamber / 5 in 54 of 54 cases
+wrote 54 rows to n2o_flux_chamber_weighting.csv
+script exit=0
+output identical to committed CSV
