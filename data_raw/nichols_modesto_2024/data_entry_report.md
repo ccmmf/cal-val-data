@@ -73,9 +73,9 @@ N₂O-N and annual values rather than single dates, so select Modesto rows by
 N₂O is the trajectory variable (9 flux dates across a full season). The
 soil variables (total C, total N, bulk density) are **single-timepoint**
 (August 2019), so this dataset supports **N₂O treatment-contrast
-validation, with the spatial weighting stated, but not field-scale N₂O
-magnitudes or a SOC trajectory** (see "Limits for absolute N₂O
-validation").
+validation with the spatial weighting stated, field-scale N₂O magnitudes
+only under a stated spatial assumption, and no SOC trajectory** (see
+"Limits for absolute N₂O validation").
 
 ---
 
@@ -147,10 +147,13 @@ with the source phrase in `notes`. **Point dates are never invented.**
   there.
 - **Fluxes floored at zero.** The archive sets a chamber's flux to 0 where
   its N₂O concentration slope is negative: 10 of the 162 chamber values in
-  the 2019 season are 0, each with a negative slope. The curated emitter
-  values and the derived estimates inherit this, so low fluxes are biased
-  slightly upward. The archive keeps the slopes; the negative fluxes they
-  imply are not recovered here.
+  the 2019 season are 0, each with a negative slope. The chamber values and
+  the derived estimates built from them inherit this, so their low fluxes
+  are biased slightly upward. The published and curated emitter values do
+  not: the 10 zeros fall in 8 date × replicate cases, and in each of them
+  the highest chamber is positive (at least 0.552 g N₂O-N ha⁻¹ d⁻¹), so one
+  fifth of it does not depend on the floored chambers. The archive keeps
+  the slopes; the negative fluxes they imply are not recovered here.
 - **What the distances from the emitter can support.** Trees are 4.3 m apart
   along the row and rows 6.4 m apart, with a surface drip hose and an emitter
   every 3.7 m. The chambers sit 0, 50 and 150 cm from an emitter, across the
@@ -199,7 +202,8 @@ with the source phrase in `notes`. **Point dates are never invented.**
   estimates in "Area-weighted N₂O estimates" rest on assumptions stated
   there. Neither the paper's main text nor the archive gives bulk density
   to 30 cm for this site. The data support the compost-vs-control
-  contrast, not a field-scale stock or flux.
+  contrast, not a field-scale stock, and a field-scale flux only under a
+  stated spatial assumption.
 - **Fertigation characterization.** The ≈195 kg N ha⁻¹ is delivered across
   ~14 small fertigation events, not a single application — relevant because
   N₂O responds to the pulse structure, not just the seasonal total.
@@ -303,15 +307,14 @@ derived columns follow the weights above.
 
 ```sh
 cd data_raw/nichols_modesto_2024
-Rscript weight_chamber_n2o.R              # downloads both archive files
-Rscript weight_chamber_n2o.R <archive_dir>  # or reads them from a folder
+Rscript weight_chamber_n2o.R
 ```
 
 Needs `dplyr`, `readr` and `tidyr`. The script reads `QdripZone.csv`
 (figshare file 47518430, md5 `74567475f426b4bcfa59c76d221eaf70`) and
 `Qdripemitter.csv` (figshare file 47518427, md5
 `af61c375c29720b1d51ce8203f709667`) from the USDA Ag Data Commons record,
-downloading them when no folder is given and stopping on an md5 mismatch.
+downloading both to temporary files and stopping on an md5 mismatch.
 It keeps the 2019 season (the 9 curated dates), maps block `2` to
 `no_compost` and `2C` to `compost`, and checks that there are 54
 date × replicate cases with all three chambers, that every zero chamber
@@ -350,7 +353,13 @@ row; confirm against the `observations` tab on ingest.)
   weighted chamber fluxes was intended.
 - Recover the chamber fluxes floored at zero from the archived negative
   slopes, or ask the authors for them, and check how much they change the
-  means above.
+  chamber and derived means above; the published means cannot change.
+- Change the workbook `coverage` tab's Perennial woody N₂O magnitude cell,
+  which still exports to `data/coverage.csv` as 1, to match the README
+  table, which marks it limited.
+- Revisit `reports/site-level-data.qmd`, whose A6 figure plots Modesto with
+  the Bouldin chamber N₂O on one scale, so that it says the Modesto values
+  are one fifth of the highest chamber, not field scale fluxes.
 
 ---
 

@@ -167,8 +167,9 @@ Changes to datasets, schemas, and curation workflows are documented here.
   mean, and the paper's sampling geometry does not by itself fix an
   area-weighted whole-orchard estimate (review of ccmmf/cal-val-data#18).
   The report and README now state that the curated Modesto N₂O is not a
-  field-scale flux and should not be used for absolute N₂O validation, and
-  that the compost contrast depends on the spatial weighting.
+  field-scale flux and supports absolute N₂O validation only under a stated
+  spatial assumption, and that the compost contrast depends on the spatial
+  weighting; the README coverage table marks its N₂O magnitude limited.
 - `delta-harvest-0015` (US-Bi2 2017 corn harvested carbon) now records the
   conversion Hemes et al. (2019) used and that its uncertainty is an assumed
   23% SD; the value is unchanged.

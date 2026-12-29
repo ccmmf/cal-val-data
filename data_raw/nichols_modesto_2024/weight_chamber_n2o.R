@@ -4,13 +4,6 @@
 # curated as N2O_flux (Qdripemitter.csv), and compute area-weighted
 # alternatives by trapezoidal integration across the row; see
 # data_entry_report.md
-#
-#   Rscript weight_chamber_n2o.R [archive_dir]
-#
-# archive_dir holds QdripZone.csv and Qdripemitter.csv as downloaded from the
-# USDA Ag Data Commons record; a file missing from it is downloaded there, and
-# without it both are downloaded to a temporary directory. Either way they are
-# checked against pinned md5 sums before they are read.
 
 library(dplyr)
 library(readr)
@@ -56,24 +49,19 @@ widths_m <- c(transect_1p5m = 1.5, strip_2m = 2, orchard_3p2m = 3.2)
 
 # Read sources ------------------------------------------------------------
 
-args <- commandArgs(trailingOnly = TRUE)
-archive_dir <- if (length(args)) args[1] else tempfile("nichols-")
-
-locate <- function(src) {
-  path <- file.path(archive_dir, src$file)
-  if (!file.exists(path)) {
-    dir.create(archive_dir, showWarnings = FALSE)
-    download.file(src$url, path, mode = "wb", quiet = TRUE)
-  }
+fetch <- function(src) {
+  path <- tempfile()
+  download.file(src$url, path, mode = "wb", quiet = TRUE)
   md5 <- unname(tools::md5sum(path))
   if (md5 != src$md5) {
-    stop("md5 mismatch for ", path, ": expected ", src$md5, ", got ", md5,
+    stop("md5 mismatch for ", src$file, " (", src$url, "): expected ", src$md5,
+      ", got ", md5,
       call. = FALSE
     )
   }
   path
 }
-paths <- lapply(sources, locate)
+paths <- lapply(sources, fetch)
 
 # fluxes are mg N2O-N ha-1 day-1 in the archive; /1000 gives the curated units.
 # in 2019 every chamber value is a whole number of mg and every emitter value a
