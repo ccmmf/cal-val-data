@@ -1,9 +1,9 @@
 #!/usr/bin/env Rscript
 
 # relate the archived chamber N2O fluxes (QdripZone.csv) to the emitter fluxes
-# curated as N2O_flux (Qdripemitter.csv), and compute area-weighted
-# alternatives by trapezoidal integration across the row; see
-# data_entry_report.md
+# curated as N2O_flux (Qdripemitter.csv), and compute an equal-weight
+# alternative and area-weighted ones by trapezoidal integration across the
+# row; see data_entry_report.md
 
 library(dplyr)
 library(readr)
@@ -12,7 +12,6 @@ library(tidyr)
 # Options -----------------------------------------------------------------
 
 output_file <- "n2o_flux_chamber_weighting.csv"
-observations_file <- file.path("..", "..", "data", "observations.csv")
 units <- "g N2O-N ha-1 day-1"
 
 # pinned by md5 so a silently replaced download fails instead of shifting values
@@ -215,31 +214,6 @@ message("\nweights (share of the half width each chamber represents):")
 print(cbind(width_m = c(equal = NA, widths_m), weights), digits = 4)
 message("\ntreatment means, ", units, ", over 9 dates x 3 replicates:")
 print(as.data.frame(select(summary, -n)), digits = 3, row.names = FALSE)
-
-# Curated values are the published ones -----------------------------------
-
-# the curated N2O_flux rows are the archive's emitter values to 2 decimals;
-# none of the derived estimates are in data/
-if (file.exists(observations_file)) {
-  curated <- read_csv(observations_file,
-    col_types = cols(.default = col_character()), progress = FALSE
-  ) |>
-    filter(dataset_id == "nichols_modesto_2024", variable == "N2O_flux") |>
-    transmute(
-      date = as.Date(min_date), treatment_id,
-      replicate_id = as.integer(replicate_id), value = as.numeric(value),
-      reported_units
-    ) |>
-    inner_join(flux, by = c("date", "treatment_id", "replicate_id"),
-      relationship = "one-to-one"
-    )
-  stopifnot(
-    nrow(curated) == 54,
-    all(curated$reported_units == units),
-    all(abs(curated$value - round(curated$published_emitter, 2)) < 1e-9)
-  )
-  message("\ndata/observations.csv holds the published emitter values (54 rows, 2 decimals)")
-}
 
 # Write -------------------------------------------------------------------
 

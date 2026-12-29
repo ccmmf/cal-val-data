@@ -50,11 +50,11 @@ Changes to datasets, schemas, and curation workflows are documented here.
   md5), checks that each of the 54 published emitter values is the highest
   of the three chambers divided by 5, and writes
   `n2o_flux_chamber_weighting.csv` with the chamber and published values
-  beside four derived estimates: equal chamber weights and trapezoidal
-  integration across the row to 1.5, 2 and 3.2 m. From the published values
-  to the 3.2 m estimate, the means rise from 2.23 to 4.32 (No Compost) and
-  from 1.28 to 3.90 g N₂O-N ha⁻¹ d⁻¹ (Compost), and the compost reduction
-  falls from 43% to 10%. The derived values are not in `data/`; the
+  beside four derived estimates: one with equal chamber weights and three
+  area weighted by trapezoidal integration across the row to 1.5, 2 and
+  3.2 m. From the published values to the 3.2 m estimate, the means rise
+  from 2.23 to 4.32 (No Compost) and from 1.28 to 3.90 g N₂O-N ha⁻¹ d⁻¹
+  (Compost), and the compost reduction falls from 43% to 10%. The derived values are not in `data/`; the
   curated `N2O_flux` rows are unchanged, and `test-nichols-modesto.R`
   checks that they still equal the published values
   ([ccmmf/cal-val-data#27](https://github.com/ccmmf/cal-val-data/pull/27)).

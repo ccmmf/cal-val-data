@@ -86,7 +86,8 @@ only under a stated spatial assumption, and no SOC trajectory** (see
   **3 replicate arrays per treatment**. The curated values are the archive's
   emitter-level values; how they relate to the three chambers is under
   "What the distances from the emitter can support" below, and
-  area-weighted alternatives are under "Area-weighted N₂O estimates".
+  equal and area-weighted alternatives are under "Equal and area-weighted
+  N₂O estimates".
 - **Fertigation:** high-frequency, low-concentration drip, **≈195 kg N
   ha⁻¹ across ~14 events** over the season; recorded as fertilization
   events in `managements` with `level` / `units` where reported.
@@ -113,7 +114,8 @@ with the source phrase in `notes`. **Point dates are never invented.**
 - **Single-timepoint soil.** Total C, total N, and bulk density are one
   sampling (Aug 2019). No pre-treatment or time-series soil, so this
   dataset cannot anchor a soil-C trajectory — it supports the N₂O
-  compost-vs-control contrast only.
+  compost-vs-control contrast, and field-scale N₂O magnitude only under a
+  stated spatial assumption.
 - **Soil carbon basis: concentration at fixed depth, not a stock.** The
   source reports **total C** by dry combustion on 0–30 cm cores (n = 3 per
   treatment; Table 1: 8.1 ± 2.9 mg g⁻¹ No Compost, 13.4 ± 2 Compost). No
@@ -135,11 +137,11 @@ with the source phrase in `notes`. **Point dates are never invented.**
   rows 6.4 m apart. Weighting the same chambers equally or by area gives
   treatment means about two to three times larger (3.5 to 5.5 against 1.3
   to 2.2 g N₂O-N ha⁻¹ d⁻¹), and any field-scale weighting still
-  extrapolates the 150 cm chamber over the unsampled alley ("Area-weighted
-  N₂O estimates"). Neither the published nor the derived values are
-  measured field-scale fluxes, so a model's field-scale N₂O should not be
-  compared with them in absolute terms without stating the spatial
-  assumption. They remain usable for the compost-vs-control contrast if the
+  extrapolates the 150 cm chamber over the unsampled alley ("Equal and
+  area-weighted N₂O estimates"). Neither the published nor the derived
+  values are measured field-scale fluxes, so a model's field-scale N₂O
+  should not be compared with them in absolute terms without stating the
+  spatial assumption. They remain usable for the compost-vs-control contrast if the
   weighting is stated, but the contrast is also sensitive to it: compost
   lowers N₂O by 10% to 43% depending on the weighting. The `methods` row
   and the row notes still describe an upscaling across the three collar
@@ -199,9 +201,9 @@ with the source phrase in `notes`. **Point dates are never invented.**
   calls 150 cm the alley centre, and its unit tree area (37.46 m² from
   about 267 trees ha⁻¹) differs from 4.3 m × 6.4 m = 27.5 m², so how much
   of the orchard floor the three positions represent is unclear. The
-  estimates in "Area-weighted N₂O estimates" rest on assumptions stated
-  there. Neither the paper's main text nor the archive gives bulk density
-  to 30 cm for this site. The data support the compost-vs-control
+  estimates in "Equal and area-weighted N₂O estimates" rest on assumptions
+  stated there. Neither the paper's main text nor the archive gives bulk
+  density to 30 cm for this site. The data support the compost-vs-control
   contrast, not a field-scale stock, and a field-scale flux only under a
   stated spatial assumption.
 - **Fertigation characterization.** The ≈195 kg N ha⁻¹ is delivered across
@@ -211,12 +213,12 @@ with the source phrase in `notes`. **Point dates are never invented.**
   planting/harvest cycle. Any planting/harvest representation downstream is
   a modeling convenience, not an observation in this dataset.
 
-## Area-weighted N₂O estimates
+## Equal and area-weighted N₂O estimates
 
 The curated `N2O_flux` rows keep the archive's emitter values unchanged.
-`weight_chamber_n2o.R` recomputes area-weighted alternatives from the three
-chamber fluxes in `QdripZone.csv` and writes them beside the published
-value in `n2o_flux_chamber_weighting.csv`. These are **derived estimates
+`weight_chamber_n2o.R` recomputes an equal-weight and three area-weighted
+alternatives from the three chamber fluxes in `QdripZone.csv` and writes
+them beside the published value in `n2o_flux_chamber_weighting.csv`. These are **derived estimates
 that rest on the spatial assumptions below, not observations**, and they
 are not in `data/`.
 
@@ -320,9 +322,7 @@ It keeps the 2019 season (the 9 curated dates), maps block `2` to
 date × replicate cases with all three chambers, that every zero chamber
 flux has a negative slope, and that every published value equals the
 highest chamber divided by 5. It prints the counts above, the weights and
-the treatment means, confirms that `data/observations.csv` holds the
-published values when the snapshot is present, and writes
-`n2o_flux_chamber_weighting.csv`.
+the treatment means, and writes `n2o_flux_chamber_weighting.csv`.
 
 ---
 
