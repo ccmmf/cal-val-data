@@ -72,8 +72,10 @@ N₂O-N and annual values rather than single dates, so select Modesto rows by
 
 N₂O is the trajectory variable (9 flux dates across a full season). The
 soil variables (total C, total N, bulk density) are **single-timepoint**
-(August 2019), so this dataset supports **N₂O magnitude and treatment-
-contrast validation but not a SOC trajectory**.
+(August 2019), so this dataset supports **N₂O treatment-contrast
+validation, with the spatial weighting stated, but not field-scale N₂O
+magnitudes or a SOC trajectory** (see "Limits for absolute N₂O
+validation").
 
 ---
 
@@ -83,7 +85,8 @@ contrast validation but not a SOC trajectory**.
   drip emitter, sampled on **9 dates** (December 2018 to August 2019),
   **3 replicate arrays per treatment**. The curated values are the archive's
   emitter-level values; how they relate to the three chambers is under
-  "What the distances from the emitter can support" below.
+  "What the distances from the emitter can support" below, and
+  area-weighted alternatives are under "Area-weighted N₂O estimates".
 - **Fertigation:** high-frequency, low-concentration drip, **≈195 kg N
   ha⁻¹ across ~14 events** over the season; recorded as fertilization
   events in `managements` with `level` / `units` where reported.
@@ -109,8 +112,8 @@ with the source phrase in `notes`. **Point dates are never invented.**
 
 - **Single-timepoint soil.** Total C, total N, and bulk density are one
   sampling (Aug 2019). No pre-treatment or time-series soil, so this
-  dataset cannot anchor a soil-C trajectory — it validates N₂O magnitude
-  and the compost-vs-control contrast only.
+  dataset cannot anchor a soil-C trajectory — it supports the N₂O
+  compost-vs-control contrast only.
 - **Soil carbon basis: concentration at fixed depth, not a stock.** The
   source reports **total C** by dry combustion on 0–30 cm cores (n = 3 per
   treatment; Table 1: 8.1 ± 2.9 mg g⁻¹ No Compost, 13.4 ± 2 Compost). No
@@ -124,12 +127,30 @@ with the source phrase in `notes`. **Point dates are never invented.**
   mismatch, **not** an equivalent soil mass stock; any use of it should say
   so in the methods. It supports the compost-vs-control contrast at one
   date (0.81 vs 1.34 % total C in the curated rows), not change over time.
-- **Emitter-level N₂O.** Fluxes are the archive's emitter-level values, not
-  a whole-orchard areal average and not an area-weighted combination of the
-  three chambers (next bullet); downstream comparison must say so. The
-  `methods` row and the row notes still describe an upscaling across the
-  three collar zones; that text comes from the workbook and needs the same
-  correction there.
+- **Limits for absolute N₂O validation.** The curated fluxes are the
+  archive's emitter-level values, not a whole-orchard areal average and not
+  an area-weighted combination of the three chambers (see "What the
+  distances from the emitter can support"). Each is one fifth of the
+  highest of three chambers that all sit within 1.5 m of the drip line, in
+  rows 6.4 m apart. Weighting the same chambers equally or by area gives
+  treatment means about two to three times larger (3.5 to 5.5 against 1.3
+  to 2.2 g N₂O-N ha⁻¹ d⁻¹), and any field-scale weighting still
+  extrapolates the 150 cm chamber over the unsampled alley ("Area-weighted
+  N₂O estimates"). Neither the published nor the derived values are
+  measured field-scale fluxes, so a model's field-scale N₂O should not be
+  compared with them in absolute terms without stating the spatial
+  assumption. They remain usable for the compost-vs-control contrast if the
+  weighting is stated, but the contrast is also sensitive to it: compost
+  lowers N₂O by 10% to 43% depending on the weighting. The `methods` row
+  and the row notes still describe an upscaling across the three collar
+  zones; that text comes from the workbook and needs the same correction
+  there.
+- **Fluxes floored at zero.** The archive sets a chamber's flux to 0 where
+  its N₂O concentration slope is negative: 10 of the 162 chamber values in
+  the 2019 season are 0, each with a negative slope. The curated emitter
+  values and the derived estimates inherit this, so low fluxes are biased
+  slightly upward. The archive keeps the slopes; the negative fluxes they
+  imply are not recovered here.
 - **What the distances from the emitter can support.** Trees are 4.3 m apart
   along the row and rows 6.4 m apart, with a surface drip hose and an emitter
   every 3.7 m. The chambers sit 0, 50 and 150 cm from an emitter, across the
@@ -159,21 +180,148 @@ with the source phrase in `notes`. **Point dates are never invented.**
   the lowest chamber in 29 of the 54 cases: it is neither an upper bound nor
   an area-weighted mean. The paper's fluxes come from the same emitter values:
   its December means (0.55 and 0.54 g N₂O-N ha⁻¹ d⁻¹) and cumulative totals
-  (20.1 and 11.5 g N₂O-N ha⁻¹) reproduce from `Qdripemitter.csv`. An
-  area-weighted whole-orchard estimate is not supported as
-  published: the rectangle reaches 2 m from the row while half the row
-  spacing is 3.2 m, the paper calls 150 cm the alley centre, and its unit
-  tree area (37.46 m² from about 267 trees ha⁻¹) differs from
-  4.3 m × 6.4 m = 27.5 m², so how much of the orchard floor the three
-  positions represent is unclear. Neither the paper's main text nor the
-  archive gives bulk density to 30 cm for this site. The data support the
-  compost-vs-control contrast, not a field-scale stock or flux.
+  (20.1 and 11.5 g N₂O-N ha⁻¹) reproduce from `Qdripemitter.csv`. The
+  archived processing script, `upscaling_flux.R` (figshare file 47502902,
+  md5 `78171907905fa577f4f99c9fd3382da7`), shows the same step: it computes
+  cumulative sums across the three collars but keeps the maximum of the
+  weighted chamber fluxes, not their sum. It weights each collar by a
+  wetted disk around the emitter (radial weighting) and divides by 12.56 m²
+  per array, whereas `Qdripemitter.csv` uses the 198 cm² chamber rectangle
+  and expresses the result per 990 cm², so that script as written does not
+  reproduce the archived emitter file; the paper's Fig. 2 also suggests a
+  rectangular layout. Whether taking the maximum was intended is not
+  stated. The published layout alone does not fix an area-weighted
+  whole-orchard estimate: the rectangle
+  reaches 2 m from the row while half the row spacing is 3.2 m, the paper
+  calls 150 cm the alley centre, and its unit tree area (37.46 m² from
+  about 267 trees ha⁻¹) differs from 4.3 m × 6.4 m = 27.5 m², so how much
+  of the orchard floor the three positions represent is unclear. The
+  estimates in "Area-weighted N₂O estimates" rest on assumptions stated
+  there. Neither the paper's main text nor the archive gives bulk density
+  to 30 cm for this site. The data support the compost-vs-control
+  contrast, not a field-scale stock or flux.
 - **Fertigation characterization.** The ≈195 kg N ha⁻¹ is delivered across
   ~14 small fertigation events, not a single application — relevant because
   N₂O responds to the pulse structure, not just the seasonal total.
 - **Perennial orchard.** Established almond; there is no annual
   planting/harvest cycle. Any planting/harvest representation downstream is
   a modeling convenience, not an observation in this dataset.
+
+## Area-weighted N₂O estimates
+
+The curated `N2O_flux` rows keep the archive's emitter values unchanged.
+`weight_chamber_n2o.R` recomputes area-weighted alternatives from the three
+chamber fluxes in `QdripZone.csv` and writes them beside the published
+value in `n2o_flux_chamber_weighting.csv`. These are **derived estimates
+that rest on the spatial assumptions below, not observations**, and they
+are not in `data/`.
+
+### Assumptions
+
+Following the rectangular layout in Fig. 2 of Nichols et al. (2024):
+
+- the orchard floor is symmetric across the tree row, so one side stands
+  for both;
+- wetting is continuous along the drip line, and the array at one emitter
+  represents the fluxes along it;
+- flux varies linearly between the chambers at 0, 50 and 150 cm from the
+  emitter, across the row;
+- flux beyond 150 cm equals the 150 cm flux.
+
+Trapezoidal integration perpendicular to the drip line, from the emitter
+out to a half width W, gives each chamber half of each interval it bounds,
+and the 150 cm chamber also the remaining W − 1.5 m. Each weight is that
+width divided by W:
+
+| Weighting | W (m) | 0 cm | 50 cm | 150 cm |
+|---|---:|---:|---:|---:|
+| Equal chamber weights | — | 33.3% | 33.3% | 33.3% |
+| Measured transect | 1.5 | 0.25 m (16.7%) | 0.75 m (50.0%) | 0.50 m (33.3%) |
+| Wetted strip | 2.0 | 0.25 m (12.5%) | 0.75 m (37.5%) | 1.00 m (50.0%) |
+| Full orchard | 3.2 | 0.25 m (7.81%) | 0.75 m (23.44%) | 2.20 m (68.75%) |
+
+The transect stops at the outermost chamber; the strip reaches 2 m, the
+across-row extent of the paper's 3.7 m × 2 m emitter rectangle; the full
+orchard reaches 3.2 m, half the 6.4 m row spacing and so the alley
+midpoint. In the full-orchard weighting 1.7 m of the 3.2 m, 53% of the
+orchard floor, is unsampled and carries the 150 cm flux; that extrapolation
+is the largest uncertainty in the estimate.
+
+### Results
+
+Treatment means over the 9 dates and 3 arrays (27 cases per treatment), in
+g N₂O-N ha⁻¹ d⁻¹. These are means of sampling-date fluxes, not
+time-integrated totals; the dates are unevenly spaced.
+
+| Estimate | No Compost | Compost | Lower with compost |
+|---|---:|---:|---:|
+| Published emitter value (highest chamber / 5) | 2.23 | 1.28 | 43% |
+| Equal chamber weights (derived) | 5.48 | 3.47 | 37% |
+| Measured transect, 1.5 m (derived) | 4.61 | 3.47 | 25% |
+| Wetted strip, 2 m (derived) | 4.47 | 3.67 | 18% |
+| Full orchard, 3.2 m (derived) | 4.32 | 3.90 | 10% |
+| *Single chamber, 0 cm* | 8.80 | 3.06 | 65% |
+| *Single chamber, 50 cm* | 3.57 | 3.05 | 14% |
+| *Single chamber, 150 cm* | 4.07 | 4.29 | −5% |
+
+Compost lowers mean N₂O under every weighting, but by 10% to 43%. The
+reduction is concentrated at the emitter (65% at 0 cm, 14% at 50 cm, and
+5% higher with compost at 150 cm), so the more weight a scheme gives the
+outer chamber, the smaller the contrast.
+
+The full-orchard (3.2 m) weighting is the proposed working estimate for
+field-scale practice-change comparisons
+([ccmmf/cal-val-data#27](https://github.com/ccmmf/cal-val-data/pull/27)).
+It is an estimate under the assumptions above, not a measured field-scale
+flux, and the contrast it gives depends on them.
+
+### Where the derived values are kept
+
+The derived estimates stay in this folder rather than in
+`data/observations.csv`:
+
+- the curated tables are generated from the workbook, which this analysis
+  does not edit, and a hand edit to `data/` would be lost on the next
+  ingest;
+- as extra `N2O_flux` rows they would sit beside the published rows with
+  the same site, treatment, replicate and date, and any consumer that
+  selects Modesto N₂O by dataset and variable would count each case twice;
+- they depend on spatial assumptions, not on a measurement.
+
+`n2o_flux_chamber_weighting.csv` has one row per date, treatment and
+replicate array (54 rows): `chamber_0cm`, `chamber_50cm` and
+`chamber_150cm` (the archive's `n2oN_rect_mg_ha_day` ÷ 1000),
+`highest_chamber_cm`, `published_emitter` (`n2oN_emitter_mg_ha_day` ÷ 1000,
+the curated value before rounding to 2 decimals), the four `derived_`
+estimates, and `units`, which is `g N2O-N ha-1 day-1` on every row, the
+curated `reported_units`. Values are rounded to 4 decimals, which is exact
+for the chamber and published values. `tests/testthat/test-nichols-modesto.R`
+checks that the curated rows still equal the published column and that the
+derived columns follow the weights above.
+
+### Reproduce
+
+```sh
+cd data_raw/nichols_modesto_2024
+Rscript weight_chamber_n2o.R              # downloads both archive files
+Rscript weight_chamber_n2o.R <archive_dir>  # or reads them from a folder
+```
+
+Needs `dplyr`, `readr` and `tidyr`. The script reads `QdripZone.csv`
+(figshare file 47518430, md5 `74567475f426b4bcfa59c76d221eaf70`) and
+`Qdripemitter.csv` (figshare file 47518427, md5
+`af61c375c29720b1d51ce8203f709667`) from the USDA Ag Data Commons record,
+downloading them when no folder is given and stopping on an md5 mismatch.
+It keeps the 2019 season (the 9 curated dates), maps block `2` to
+`no_compost` and `2C` to `compost`, and checks that there are 54
+date × replicate cases with all three chambers, that every zero chamber
+flux has a negative slope, and that every published value equals the
+highest chamber divided by 5. It prints the counts above, the weights and
+the treatment means, confirms that `data/observations.csv` holds the
+published values when the snapshot is present, and writes
+`n2o_flux_chamber_weighting.csv`.
+
+---
 
 ## Per-row provenance
 
@@ -186,6 +334,23 @@ with the source phrase in `notes`. **Point dates are never invented.**
 
 (Exact `fill_status` codes follow whatever the workbook records for each
 row; confirm against the `observations` tab on ingest.)
+
+---
+
+## Open follow-ups
+
+- Correct the workbook's `static_chamber_N2O` methods row and the N₂O row
+  notes, which still describe an upscaling across the three collar zones,
+  to say the curated value is one fifth of the highest chamber.
+- Decide whether the full-orchard estimate should also be curated. If so,
+  it goes through the workbook as separate rows with their own method,
+  `fill_status = SCRIPTED_DERIVED` and the same units, and consumers then
+  need to select N₂O rows by method.
+- Ask the authors whether taking the maximum, rather than the sum, of the
+  weighted chamber fluxes was intended.
+- Recover the chamber fluxes floored at zero from the archived negative
+  slopes, or ask the authors for them, and check how much they change the
+  means above.
 
 ---
 
