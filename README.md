@@ -53,7 +53,9 @@ Organic vegetable rotation (romaine lettuce each year, then baby leaf spinach in
 
 ### nichols_modesto_2024
 
-Long term compost orchard with high frequency low concentration drip fertigation (about 195 kg N ha-1 across 14 events). N2O measured by closed static chamber on 9 dates (Dec 2018 to Aug 2019), 3 replicate arrays per treatment, upscaled to emitter level. Soil total C, total N, and bulk density are single timepoint (August 2019), so this dataset supports N2O magnitude and contrast validation but not a SOC trajectory.
+Long term compost orchard with high frequency low concentration drip fertigation (about 195 kg N ha-1 across 14 events). N2O measured by closed static chamber at 0, 50 and 150 cm from a drip emitter on 9 dates (Dec 2018 to Aug 2019), 3 replicate arrays per treatment. Soil total C, total N, and bulk density are single timepoint (August 2019), so this dataset supports N2O contrast validation but not a SOC trajectory.
+
+Curated N2O is the archive's emitter value, which is one fifth of the highest of the three chambers, not an area weighted or field scale flux. It supports the compost vs no compost contrast if the spatial weighting is stated, and absolute field scale N2O validation only under a stated spatial assumption; as published it is not a field scale magnitude. The contrast also depends on that weighting: compost lowers N2O by 43% in the published values and by 10% when the chambers are weighted by area across the full 6.4 m row spacing, with the 150 cm flux held constant over the unsampled alley. Those area weighted estimates are derived, not observed, and are kept beside the published values in `data_raw/nichols_modesto_2024/` rather than in `data/`; the [Modesto report](data_raw/nichols_modesto_2024/data_entry_report.md) gives their assumptions and how to regenerate them.
 
 ## Measured Variables
 
@@ -80,7 +82,7 @@ data/coverage.csv crosses system and treatment contrast against each target, spl
 | ------ | ------------------ | :---: | :---: | :---: | :---: | ------ |
 | Annual row / vegetable | cover crop vs no cover crop | yes | yes |  |  | white_salinas_2020 |
 | Annual row / vegetable | compost / OM vs fertilizer | yes | yes |  |  | white_salinas_2020 (N2O not measured) |
-| Perennial woody (orchard / vineyard) | one management contrast with known history |  |  | yes | yes | nichols_modesto_2024 (single timepoint SOC) |
+| Perennial woody (orchard / vineyard) | one management contrast with known history |  |  | limited, see note | yes | nichols_modesto_2024 (single timepoint SOC) |
 | Annual or perennial | tillage contrast |  |  |  |  | gap |
 | Annual or perennial | irrigation regime contrast |  |  |  |  | gap |
 | Rice / flooded | flood vs AWD |  |  |  |  | gap |
@@ -89,9 +91,13 @@ The table above predates the AmeriFlux Delta and Bouldin chamber datasets. As of
 **N2O is covered at three sites** (`nichols_modesto_2024` static chamber; `anthony_bouldin_2024`
 automated chamber at US-Bi2 and US-Bi1) and **CH4 at three** (tower annual budgets for US-Twt,
 US-Bi1 and US-Bi2, plus chamber CH4 at the two Bouldin sites). Chamber and tower values are
-different measurement supports and are not interchangeable. The mass basis also differs: N2O is
-N2O-N at Modesto and N2O mass at Bouldin, and CH4 is CH4-C in the tower budgets and CH4 mass in
-the chamber rows. Each gas is one variable, `N2O_flux` or `CH4_flux`, across supports, bases and
+different measurement supports and are not interchangeable. Modesto N2O magnitude is marked
+limited: its values are emitter scale, not field scale, so they support absolute field scale
+N2O validation only under a stated spatial assumption, while the contrast holds if the
+weighting is stated (see [nichols_modesto_2024](#nichols_modesto_2024)). data/coverage.csv
+still has 1 in that cell until the workbook coverage tab is changed. The mass basis
+also differs: N2O is N2O-N at Modesto and N2O mass at Bouldin, and CH4 is CH4-C in the tower
+budgets and CH4 mass in the chamber rows. Each gas is one variable, `N2O_flux` or `CH4_flux`, across supports, bases and
 time steps: tower annual totals, chamber annual values from publications, Bouldin chamber annual
 means of daily flux, and Modesto chamber fluxes per sampling date. `reported_units` on each row
 gives the basis and time step and `method` the support; `CH4_flux`, `N2O_flux` and `NEE` are
